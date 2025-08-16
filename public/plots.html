@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kamla Nagar Greens - Plots</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    /* ===== Navbar ===== */
+    nav {
+      background: linear-gradient(90deg, #4CAF50, #2E7D32);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    nav h1 {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul li {
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    nav ul li:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== Hero / Plot Section ===== */
+    .plot-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .plot-image {
+      flex: 1 1 600px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    .plot-image img {
+      width: 100%;
+      display: block;
+      border-radius: 12px;
+    }
+
+    .facility-panel {
+      flex: 1 1 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .facility-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .facility-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .facility-card img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .facility-card div {
+      flex: 1;
+    }
+    .facility-card h3 {
+      margin-bottom: 5px;
+      color: #2E7D32;
+      font-size: 16px;
+    }
+    .facility-card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* ===== Footer ===== */
+   /* ===== Footer ===== */
+    .site-footer {
+      background: linear-gradient(135deg, #1b5e20, #43a047);
+      color: white;
+      margin-top: 40px;
+      padding-top: 30px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 30px 20px;
+    }
+    .footer-col h3,
+    .footer-col h4 {
+      margin-bottom: 10px;
+      color: #ffd700;
+    }
+    .footer-col p,
+    .footer-col ul {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer-col ul li {
+      margin-bottom: 6px;
+    }
+    .footer-col ul li a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-col ul li a:hover {
+      color: #ffd700;
+    }
+    .social-links a img {
+      width: 28px;
+      height: 28px;
+      margin-right: 8px;
+      transition: transform 0.3s;
+    }
+    .social-links a img:hover {
+      transform: scale(1.2);
+    }
+    .footer-bottom {
+      background: rgba(0,0,0,0.2);
+      padding: 12px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .footer-bottom span {
+      color: #ffd700;
+    }
+    @media(max-width:600px){
+      .footer-top {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1>KAMLA NAGAR GREENS</h1>
+    <ul>
+      <a href="public.html">Home</a>
+      
+    </ul>
+  </nav>
+
+  <!-- Plot Section -->
+  <section class="plot-section">
+    <!-- Big Plot Structure Image -->
+    <div class="plot-image">
+      <img src="kamla_nagar_greens_page2_small.jpg" alt="Complete Plot Layout">
+    </div>
+
+    <!-- Facility Panel -->
+    <div class="facility-panel">
+      <div class="facility-card">
+        <img src="https://i.pinimg.com/1200x/a2/bd/85/a2bd85a6d6fb35706c357612a52ebc87.jpg" alt="Security">
+        <div>
+          <h3>Security</h3>
+          <p>24/7 CCTV surveillance & gated entry for your safety.</p>
+        </div>
+      </div>
+      <div class="facility-card">
+        <img src="https://i.pinimg.com/736x/e2/02/67/e2026726f4f1f9feef46d9d3ea1208c2.jpg" alt="CCTV">
+        <div>
+          <h3>CCTV</h3>
+          <p>High-quality cameras ensuring continuous monitoring.</p>
+        </div>
+      </div>
+      <div class="facility-card">
+        <img src="https://www.shutterstock.com/shutterstock/photos/2206187975/display_1500/stock-photo--d-rendering-of-park-design-aerial-view-of-garden-housing-society-2206187975.jpg" alt="Garden">
+        <div>
+          <h3>Garden</h3>
+          <p>Lush green parks for relaxation and recreation.</p>
+        </div>
+      </div>
+      <div class="facility-card">
+        <img src="https://i.pinimg.com/1200x/e1/15/0d/e1150d6f96f446bad2b8f01a8dc402e1.jpg" alt="Mandir">
+        <div>
+          <h3>Mandir</h3>
+          <p>Peaceful temple for spiritual & community gatherings.</p>
+        </div>
+      </div>
+      <div class="facility-card">
+        <img src="https://i.pinimg.com/736x/a8/e2/a0/a8e2a0e2ea070668cd2b86387c57db80.jpg" alt="Big Gate">
+        <div>
+          <h3>Big Gate</h3>
+          <p>Grand entrance enhancing security and aesthetics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h3>Kamla Nagar Greens</h3>
+        <p>Premium residential plots with modern amenities and lush greenery. A perfect blend of comfort and nature.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <p>📍 Kamla Nagar</p>
+        <p>📞 +91 9929581552</p>
+        <p>✉️ info@kamlanagargreens.com</p>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="#"><img src="facebook-icon.png" alt="Facebook" /></a>
+          <a href="#"><img src="instagram-icon.png" alt="Instagram" /></a>
+          <a href="#"><img src="twitter-icon.png" alt="Twitter" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 X-Johar. Owner: Vijay Gohil | Contact: 9929581552, 9784443589 | Designed by Rekha Gurjar & Dhruv Badgota</p>
+    </div>
+  </footer>
+</body>
+</html>
