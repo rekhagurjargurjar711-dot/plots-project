@@ -1,3 +1,5 @@
+cat > server.js <<'EOF'
+require("dotenv").config();
 const express = require("express");
 const mysql = require("mysql2");
 const cors = require("cors");
@@ -8,20 +10,17 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
-// ====== Static Files Serve ======
-app.use(express.static(path.join(__dirname, "public"))); // public folder
+// Static files
+app.use(express.static(path.join(__dirname, "public")));
 
-// ====== MySQL Connection ======
-require("dotenv").config();
-
+// MySQL connection (use .env values)
 const db = mysql.createConnection({
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASS,
-  database: process.env.DB_NAME,
-  port: 3306
+  host: process.env.DB_HOST || '127.0.0.1',
+  user: process.env.DB_USER || 'plotsuser',
+  password: process.env.DB_PASS || '',
+  database: process.env.DB_NAME || 'plotsdb',
+  port: process.env.DB_PORT ? parseInt(process.env.DB_PORT) : 3306
 });
-
 
 db.connect(err => {
   if (err) {
@@ -31,8 +30,6 @@ db.connect(err => {
   console.log("✅ MySQL Connected!");
 });
 
-// ====== API Routes ======
-
 // Get all plots
 app.get("/plots", (req, res) => {
   db.query("SELECT * FROM plots ORDER BY id", (err, results) => {
@@ -41,7 +38,7 @@ app.get("/plots", (req, res) => {
   });
 });
 
-// Get single plot by ID
+// Get single plot
 app.get("/plots/:id", (req, res) => {
   db.query("SELECT * FROM plots WHERE id = ?", [req.params.id], (err, results) => {
     if (err) return res.status(500).json({ error: err });
@@ -50,29 +47,26 @@ app.get("/plots/:id", (req, res) => {
   });
 });
 
-// Update plot (Admin) - without size & price
+// Update plot
 app.put("/plots/:id", (req, res) => {
-  const { sold, note } = req.body; // size & price removed
-  db.query(
-    "UPDATE plots SET sold = ?, note = ? WHERE id = ?", // size & price removed
-    [sold, note, req.params.id],
-    (err) => {
-      if (err) return res.status(500).json({ error: err });
-      res.json({ message: "✅ Plot updated successfully" });
-    }
-  );
+  const { sold, note } = req.body;
+  db.query("UPDATE plots SET sold = ?, note = ? WHERE id = ?", [sold, note, req.params.id], (err) => {
+    if (err) return res.status(500).json({ error: err });
+    res.json({ message: "✅ Plot updated successfully" });
+  });
 });
 
-// ====== Serve HTML Pages ======
+// Serve pages
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html")); // User page
+  res.sendFile(path.join(__dirname, "public", "index.html"));
 });
-
 app.get("/admin", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "admin.html")); // Admin page
+  res.sendFile(path.join(__dirname, "public", "admin.html"));
 });
 
-// ====== Start Server ======
-app.listen(3000, () => {
-  console.log("🚀 Server running on http://localhost:3000");
+// Start server
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(\`🚀 Server running on http://localhost:\${PORT}\`);
 });
+EOF
