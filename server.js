@@ -12,13 +12,16 @@ app.use(bodyParser.json());
 app.use(express.static(path.join(__dirname, "public"))); // public folder
 
 // ====== MySQL Connection ======
+require("dotenv").config();
+
 const db = mysql.createConnection({
-  host: '127.0.0.1',
-  user: 'plotsuser',
-  password: 'StrongPassword123',
-  database: 'plots_db',
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASS,
+  database: process.env.DB_NAME,
   port: 3306
 });
+
 
 db.connect(err => {
   if (err) {
