@@ -14,8 +14,8 @@ app.use(express.static(path.join(__dirname, "public"))); // public folder
 // ====== MySQL Connection ======
 const db = mysql.createConnection({
   host: '127.0.0.1',
-  user: 'root',
-  password: '',
+  user: 'plotsuser',
+  password: 'StrongPassword123',
   database: 'plots_db',
   port: 3306
 });
