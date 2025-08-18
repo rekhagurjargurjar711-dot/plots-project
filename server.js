@@ -1,4 +1,4 @@
-cat > server.js <<'EOF'
+cat > server.js <<'SERVER_EOF'
 require("dotenv").config({ override: true });
 const express = require("express");
 const mysql = require("mysql2");
@@ -18,7 +18,7 @@ const db = mysql.createConnection({
   host: process.env.DB_HOST || '127.0.0.1',
   user: process.env.DB_USER || 'plotsuser',
   password: process.env.DB_PASS || '',
-  database: process.env.DB_NAME || 'plots_db',
+  database: process.env.DB_NAME || 'plotsdb',
   port: process.env.DB_PORT ? parseInt(process.env.DB_PORT) : 3306
 });
 
@@ -67,6 +67,6 @@ app.get("/admin", (req, res) => {
 // Start server
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(\`🚀 Server running on http://localhost:\${PORT}\`);
+  console.log(`🚀 Server running on http://localhost:${PORT}`);
 });
-EOF
+SERVER_EOF
