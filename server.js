@@ -18,7 +18,7 @@ const db = mysql.createConnection({
   host: process.env.DB_HOST || '127.0.0.1',
   user: process.env.DB_USER || 'plotsuser',
   password: process.env.DB_PASS || '',
-  database: process.env.DB_NAME || 'plotsdb',
+  database: process.env.DB_NAME || 'plots_db',
   port: process.env.DB_PORT ? parseInt(process.env.DB_PORT) : 3306
 });
 
