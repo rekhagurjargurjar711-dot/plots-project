@@ -1,4 +1,4 @@
-cat > server.js <<'SERVER_EOF'
+cat > server.js <<'JS'
 require("dotenv").config({ override: true });
 const express = require("express");
 const mysql = require("mysql2");
@@ -69,4 +69,4 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
 });
-SERVER_EOF
+JS
