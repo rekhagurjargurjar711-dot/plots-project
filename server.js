@@ -1,5 +1,5 @@
 cat > server.js <<'EOF'
-require("dotenv").config();
+require("dotenv").config({ override: true });
 const express = require("express");
 const mysql = require("mysql2");
 const cors = require("cors");
